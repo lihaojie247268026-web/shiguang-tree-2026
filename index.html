@@ -1,67 +1,96 @@
 <!doctype html>
 <html lang="zh-CN">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07140f"><title>拾光圣诞 · 手势粒子树</title><link rel="stylesheet" href="/shiguang-tree-2026/christmas.css"><script type="importmap">{"imports":{"three":"/shiguang-tree-2026/vendor/three/build/three.module.js","three/addons/":"/shiguang-tree-2026/vendor/three/examples/jsm/"}}</script></head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06142a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='28'%3E%E2%9D%84%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<title>冬夜来信 · 会魔法的圣诞树</title>
+<meta name="description" content="在冬夜的湖边，伸出两指让星光散开。把喜欢的照片挂上圣诞树，试试捏住一颗星。">
+<link rel="preload" href="vendor/great-vibes/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="christmas.css?v=24">
+</head>
 <body>
-<div id="scene" aria-label="可旋转的圣诞粒子场景"></div>
-<header class="topbar"><a class="brand" href="/shiguang-tree-2026/">✦ <span>拾光圣诞<small>A LITTLE CHRISTMAS MAGIC</small></span></a><div class="top-actions"><span class="privacy">临时选图仅在本机显示</span><button id="fullscreen" class="quiet" title="只看作品，按 Esc 退出全屏">全屏欣赏</button></div></header>
-<section class="intro"><div class="edition">CHRISTMAS, IN YOUR HANDS</div><h1>把回忆，<br>藏进一树星光。</h1><p>张开手，让星光散落。<br>轻轻一捏，把珍藏的瞬间带到眼前。</p><label class="upload-button" for="photos" tabindex="0">＋ 放入我的照片</label><input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden><div id="photo-status" class="subtle" role="status">点击下方缩略图，先看一张示例照片</div></section>
-<div class="scene-caption"><span id="shape-label">THE CHRISTMAS TREE</span><strong id="shape-description">让美好，慢慢聚拢</strong></div>
-<section class="control-panel" aria-label="手势和摄像头设置">
- <div class="panel-actions">
-  <button id="start">开启手势</button><button id="stop" disabled>关闭摄像头</button>
-  <button id="guide-toggle" aria-expanded="false" aria-controls="gesture-guide">手势指南</button>
-  <button id="settings-toggle" aria-expanded="false" aria-controls="settings-drawer">设置</button>
- </div>
- <p id="connection" role="status"></p>
- <section id="gesture-guide" aria-labelledby="guide-toggle" hidden tabindex="0">
-  <dl>
-   <dt>仅右手入画，五指张开移动星云</dt><dd>张开五指让星光散开。保持张掌，手向哪边滑，整片星云就向哪边移动。停手后星云留在原处，星尘继续漂流。要选爱心，把拇指收进掌心，保持四指伸直片刻。</dd>
-   <dt>双掌拉开，展开星云</dt><dd>两掌朝前，先自然停住，再慢慢往两侧拉开。星光从起手位置逐渐散开，拉得越快，旋转越明显。停在边缘时星尘继续缓缓流动。</dd>
-   <dt>双手合十，收回圣诞树</dt><dd>两手掌心相对，指尖朝上，双掌合在一起稍停。星尘会盘旋聚回圣诞树。</dd>
-   <dt>左手捏住，按顺序展示照片</dt><dd>第一次捏住展示第 1 张，松开后照片归位。再捏一次，按左侧缩略图顺序展示下一张。持续捏住可停留观看，最后一张之后从第 1 张重新开始。</dd>
-   <dt>仅右手入画，伸指选画面</dt><dd>① 食指 → 圣诞树<br>② 食指、中指 → 星光云<br>③ 再加无名指 → 圣诞花环<br>④ 再加小指，拇指收在掌内 → 爱心</dd>
-   <dt>握拳，恢复圣诞树</dt><dd>收起展开的照片，星尘盘旋聚回圣诞树。</dd>
-  </dl>
- </section>
- <div id="settings-drawer" hidden>
-<div class="camera-controls">
- <label><input id="show-camera" type="checkbox" checked> 显示摄像头小窗</label>
- <label for="camera-scale">小窗大小</label>
- <input id="camera-scale" type="range" min="120" max="360" step="10" value="200">
+<div class="land"></div><div class="lake"></div>
+<div id="stage"><div id="scene" aria-label="拖动旋转粒子，轻触点亮星光"></div><div id="lockets"></div></div>
+<header>
+  <div class="brand"><i data-icon="snowflake"></i>冬夜来信</div>
+  <div class="tools">
+    <button id="help" aria-label="手势玩法"><i data-icon="help"></i><span>手势玩法</span></button>
+    <button id="music" aria-label="开启铃声" aria-pressed="false"><i data-icon="music-off"></i></button>
+    <button id="settings" aria-label="画面设置"><i data-icon="settings-2"></i></button>
+    <button id="fullscreen" aria-label="全屏欣赏"><i data-icon="maximize"></i></button>
+  </div>
+</header>
+<main>
+  <div class="wish">
+    <div class="date"><b></b> 25 &nbsp;·&nbsp; DECEMBER <b></b></div>
+    <h1>Merry <em>Christmas</em></h1>
+    <p>愿每一片雪花，都捎来好消息。</p>
+  </div>
+  <div class="actions">
+    <button id="start" class="primary"><i data-icon="hand-stop"></i>开启手势</button>
+    <button id="stop" class="primary" hidden><i data-icon="x"></i>关闭摄像头</button>
+    <button id="album"><span id="stack"></span><span>相册 <small id="total"></small></span></button>
+  </div>
+  <div id="takeaway">打开摄像头，伸出两指让星光散开</div>
+</main>
+<div class="deck">
+  <div id="connection" role="status">拖动旋转 · 点照片放大 · 双指缩放</div>
+  <nav aria-label="粒子形态">
+    <button data-shape="tree" aria-pressed="true"><i data-icon="christmas-tree"></i>圣诞树</button>
+    <button data-shape="cloud" aria-pressed="false"><i data-icon="galaxy"></i>星光云</button>
+    <button data-shape="ring" aria-pressed="false"><i data-icon="circle-dashed"></i>花环</button>
+    <button data-shape="heart" aria-pressed="false"><i data-icon="heart"></i>爱心</button>
+  </nav>
 </div>
-<details id="photo-order-settings"><summary>照片顺序</summary>
- <p class="subtle">为照片选择新位置。调整后，下次捏合从第 1 张开始。</p>
- <ol id="photo-order-list" aria-label="照片播放顺序"></ol>
-</details>
-<details class="lighting-settings"><summary>光效设置</summary>
-<form id="lighting-controls" class="lighting-form" aria-label="光效设置">
- <div><label for="fx-photo-count">照片球数量 <output for="fx-photo-count">7 颗</output></label><input id="fx-photo-count" name="photoCount" type="range" min="1" max="21" step="1" value="7"></div>
- <div><label for="fx-decoration-count">挂饰数量 <output for="fx-decoration-count">21 件</output></label><input id="fx-decoration-count" name="decorationCount" type="range" min="1" max="21" step="1" value="21"></div>
- <label for="fx-greenery">树身绿色<select id="fx-greenery" name="greenery"><option value="accent">少量点缀</option><option value="balanced" selected>自然绿</option><option value="lush">浓绿</option></select></label>
- <div><label for="fx-tree">树身亮度 <output for="fx-tree">100%</output></label><input id="fx-tree" name="treeBrightness" type="range" min="50" max="150" value="100"></div>
- <div><label for="fx-cloud">星云亮度 <output for="fx-cloud">100%</output></label><input id="fx-cloud" name="cloudBrightness" type="range" min="50" max="170" value="100"></div>
- <div><label for="fx-glow">柔光光晕 <output for="fx-glow">100%</output></label><input id="fx-glow" name="glow" type="range" min="0" max="150" value="100"></div>
- <div><label for="fx-twinkle">星芒闪烁 <output for="fx-twinkle">100%</output></label><input id="fx-twinkle" name="twinkle" type="range" min="0" max="130" value="100"></div>
- <fieldset class="lighting-toggles"><legend>场景细节</legend>
-  <label><input name="reflection" type="checkbox" checked>树下倒影</label>
-  <label><input name="foreground" type="checkbox" checked>前景星尘</label>
-  <label><input name="crystals" type="checkbox" checked>枝头水晶</label>
-  <label><input name="decorations" type="checkbox" checked>节日挂饰</label>
-  <label><input name="photoLight" type="checkbox" checked>照片枝光</label>
-  <label><input name="bellSound" type="checkbox">轻铃音</label>
- </fieldset>
- <button type="reset" class="quiet">恢复默认</button>
-</form></details>
-<details class="input-help"><summary>鼠标与键盘</summary><p>拖动旋转，滚轮缩放。点击照片球或缩略图查看，方向键翻页，Esc 关闭。底部可切换形态、暂停自转和调整画质。</p></details>
-<div class="camera-row"><select id="camera" aria-label="视频输入"><option value="">自动选择摄像头</option></select></div><div id="status" role="status">点击「开启手势」允许电脑摄像头即可隔空互动，也可以直接用鼠标探索。</div><details><summary>手势识别设置 <span id="gesture">等待手势</span></summary><div class="diagnostics"><span id="device">未连接</span><span id="fps">— 次 / 秒</span></div><div class="checks"><label><input id="swap-hands" type="checkbox">交换左右手标签</label><label><input id="skeleton" type="checkbox">显示手部骨架</label></div><label class="threshold-label" for="threshold">捏合灵敏度 <output id="threshold-value">0.28</output></label><input id="threshold" type="range" min="0.15" max="0.5" step="0.01" value="0.28"><span class="subtle">指尖距离 / 掌宽：<span id="ratio">—</span></span><div hidden id="meter"></div><p id="hint" class="subtle">双手均可入画</p></details></div></section>
-<aside id="camera-inset" hidden aria-label="摄像头预览">
- <video id="video" muted playsinline></video>
- <canvas id="overlay" aria-hidden="true"></canvas>
- <button id="hide-camera" type="button" title="隐藏小窗，手势继续运行">隐藏小窗</button>
+<aside id="camera-inset" hidden>
+  <video id="video" muted autoplay playsinline webkit-playsinline="true" x5-playsinline="true"></video>
+  <canvas id="overlay"></canvas>
+  <button id="hide-camera" aria-label="收起预览"><i data-icon="eye-off"></i></button>
+  <button id="switch" aria-label="切换镜头"><i data-icon="camera-rotate"></i></button>
+  <span id="gesture">启动中</span>
 </aside>
-<nav class="shape-dock" aria-label="粒子形态"><button data-shape="tree" class="selected"><span>♧</span>圣诞树</button><button data-shape="cloud"><span>✧</span>星光云</button><button data-shape="ring"><span>❋</span>圣诞花环</button><button data-shape="heart"><span>♡</span>爱心</button></nav>
-<footer><span><span class="footer-tagline">MADE OF LIGHT & LITTLE MEMORIES</span><small id="creator-credit"></small></span><span>拖动旋转 · 滚轮缩放 · <span id="photo-pick-hint">点击照片球</span></span><button class="quiet" id="motion">暂停自转</button><select id="quality" aria-label="画质"><option value="high">精细画质</option><option value="low">流畅画质</option></select></footer>
-<div id="loading" role="status">正在点亮圣诞树…</div>
-<dialog id="photo-dialog" aria-label="照片查看" aria-describedby="photo-title"><div class="photo-frame"><img id="large-photo" alt="选中的圣诞回忆"><span class="photo-glass" aria-hidden="true"></span><canvas id="christmas-frame-canvas" class="christmas-frame-canvas" aria-hidden="true"></canvas><button id="close-photo" aria-label="关闭照片" title="关闭照片">×</button></div><div class="photo-caption"><span id="photo-title"></span></div><div class="photo-nav"><button id="previous-photo" aria-label="上一张">上一张</button><span id="photo-index"></span><button id="next-photo" aria-label="下一张">下一张</button></div></dialog>
-<script type="module" src="/shiguang-tree-2026/app.bundle.js"></script>
-</body></html>
+<button id="preview" hidden><i data-icon="camera-rotate"></i>显示预览</button>
+<div id="loading" role="status">正在点亮星光…</div>
+<dialog id="guide" class="panel">
+  <h2>用手点亮星光</h2>
+  <p>把手机靠稳，让手掌和手腕都出现在小窗里。左右手都可以，保持动作片刻。</p>
+  <dl>
+    <dt>伸出食指 / 握拳</dt><dd>聚成圣诞树</dd>
+    <dt>伸出食指和中指</dt><dd>散成星光云</dd>
+    <dt>伸出三指 / 四指</dt><dd>花环 / 爱心</dd>
+    <dt>张开五指，左右移动</dt><dd>牵引星光</dd>
+    <dt>双掌拉开 / 合拢</dt><dd>展开 / 收回</dd>
+    <dt>比 OK 手势，再松开</dt><dd>看照片，放回</dd>
+  </dl>
+  <p>数手指时从食指开始，拇指收起。看照片时捏住拇指和食指，其余手指伸开。小窗里的金色线条表示手已入画。如果微信里一直看不到线条，试试用手机浏览器打开。</p>
+  <button class="primary" id="try">试一试</button>
+</dialog>
+<dialog id="gallery" class="panel">
+  <h2>冬日相册</h2>
+  <p>点一张照片放大。换上自己的照片后，仅在当前页面显示，刷新恢复示例。</p>
+  <div id="photos"></div>
+  <input id="upload" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+  <button id="choose" class="primary"><i data-icon="photo-plus"></i>换成我的照片</button>
+  <p id="note" role="status">可选 1 至 21 张 JPG、PNG 或 WebP 照片</p>
+</dialog>
+<dialog id="options" class="panel">
+  <h2>画面设置</h2>
+  <label>自动旋转<input type="checkbox" id="spin" checked></label>
+  <label>飘雪<input type="checkbox" id="snow" checked></label>
+  <label>星光亮度<input type="range" id="light" min="45" max="145" value="100"></label>
+  <label>闪烁强度<input type="range" id="spark" min="0" max="140" value="85"></label>
+  <label>显示手部连线<input type="checkbox" id="skeleton" checked></label>
+  <label>捏合灵敏度<input type="range" id="threshold" min="18" max="52" value="33"></label>
+  <label>画质<select id="quality"><option value="auto">自动</option><option value="high">精细</option><option value="low">流畅</option></select></label>
+  <p>手势识别在当前设备上运行。关闭摄像头即可停止取景。</p>
+  <small>原作 · 抖音汽修二班瞳说　免费分享，禁止倒卖</small>
+</dialog>
+<dialog id="viewer">
+  <figure><img id="large" alt=""><figcaption><span id="title"></span><small id="index"></small></figcaption></figure>
+  <div class="pager"><button id="prev" aria-label="上一张"><i data-icon="chevron-left"></i></button><button id="next" aria-label="下一张"><i data-icon="chevron-right"></i></button></div>
+</dialog>
+<script type="module" src="app.bundle.js?v=24"></script>
+</body>
+</html>

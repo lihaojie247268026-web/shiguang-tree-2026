@@ -1,9 +1,32 @@
 {
-  "theme": "classic",
-  "defaultShape": "tree",
-  "lighting": {
-    "photoCount": 7
-  },
-  "photos": [],
-  "configVersion": "1797065521893"
+  "photos": [
+    {
+      "src": "photos/winter-1.jpg",
+      "title": "圣诞红袜"
+    },
+    {
+      "src": "photos/winter-2.jpg",
+      "title": "林间小屋"
+    },
+    {
+      "src": "photos/winter-3.jpg",
+      "title": "树梢的暖光"
+    },
+    {
+      "src": "photos/winter-4.jpg",
+      "title": "下雪的街角"
+    },
+    {
+      "src": "photos/winter-5.jpg",
+      "title": "给你的礼物"
+    },
+    {
+      "src": "photos/winter-6.jpg",
+      "title": "第一片雪花"
+    },
+    {
+      "src": "photos/winter-7.jpg",
+      "title": "湖畔灯火"
+    }
+  ]
 }
