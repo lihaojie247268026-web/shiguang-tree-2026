@@ -10,7 +10,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 button:disabled{opacity:.55}
 svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65;display:block;flex:none}
 .land,.lake,body:before,body:after{position:absolute;inset:0;content:"";pointer-events:none}
-.land{bottom:17%;background:url(photos/winter-sky.jpg) 50% 61% / cover;filter:saturate(.77)}
+.land{bottom:17%;background:url(photos/sky.webp) 50% 61% / cover;filter:saturate(.77)}
 .lake{top:83%;background:linear-gradient(#06142422,#051127 88%),repeating-linear-gradient(#5c83b415 0 1px,#14284333 1px 4px),linear-gradient(160deg,#081429,#395371 63%,#071327)}
 body:before{z-index:1;background:linear-gradient(180deg,#02091bd6,#0d254538 52%,#06193275 68%,#08172eaa 82%,#03122855 84%,#02091de3),linear-gradient(90deg,#030d20e8,#04182eac 29%,#02122e4d 62%,#02091daa),radial-gradient(ellipse at 63% 49%,#10768a6b,transparent 41%)}
 body:after{z-index:1;background:radial-gradient(ellipse at 63% 83%,#ffe1a447,transparent 21%),radial-gradient(ellipse at 64% 40%,transparent 43%,#00091e66)}

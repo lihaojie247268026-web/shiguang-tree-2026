@@ -1,4 +1,4 @@
-import {enableGestures} from './hands.js?v=24';
+import {enableGestures} from './hands.js';
 
 const $=id=>document.getElementById(id);
 if(matchMedia('(pointer:fine)').matches)$('connection').textContent='拖动旋转 · 点照片放大 · 滚轮缩放';
@@ -30,6 +30,7 @@ function show(index){
   current=(index+photos.length)%photos.length;
   const photo=photos[current];
   $('large').src=photo.src;
+  $('large').onerror=()=>{if(photo.thumb){$('large').onerror=null;$('large').src=photo.thumb}};
   $('title').textContent=$('large').alt=photo.title;
   $('index').textContent=(current+1)+' / '+photos.length;
   if(!viewer.open)viewer.showModal();
@@ -39,9 +40,9 @@ function album(items){
   photos=items;current=-1;
   $('total').textContent=items.length;
   for(const key of ['stack','photos','lockets'])$(key).replaceChildren();
-  items.forEach(({src,title},i)=>{
+  items.forEach(({src,title,thumb:small},i)=>{
     const thumb=new Image();
-    thumb.src=src;thumb.alt=title;thumb.draggable=false;
+    thumb.src=small||src;thumb.alt=title;thumb.draggable=false;
     if(i<2)$('stack').append(thumb.cloneNode());
     for(const key of ['photos','lockets']){
       const button=document.createElement('button');
@@ -120,9 +121,9 @@ enableGestures({
   release(){if(peeking&&viewer.open)viewer.close();peeking=false}
 });
 viewer.onclose=()=>peeking=false;
-fetch('./custom-config.json?v=24',{cache:'no-store'}).then(r=>r.json()).then(config=>album(config.photos))
-  .catch(()=>{$('note').textContent='示例照片没有载入，可选择自己的照片'});
-import('./snowlight.js?v=24').then(module=>{
+import config from './custom-config.json' with {type:'json'};
+album(config.photos);
+import('./snowlight.js').then(module=>{
   scene=module;change(document.querySelector('nav [aria-pressed=true]').dataset.shape);
   $('loading').hidden=true;
 }).catch(e=>{

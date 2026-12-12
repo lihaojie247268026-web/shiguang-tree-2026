@@ -2,31 +2,38 @@
   "photos": [
     {
       "src": "photos/winter-1.jpg",
-      "title": "圣诞红袜"
+      "title": "圣诞红袜",
+      "thumb": "photos/thumb1.webp"
     },
     {
       "src": "photos/winter-2.jpg",
-      "title": "林间小屋"
+      "title": "林间小屋",
+      "thumb": "photos/thumb2.webp"
     },
     {
       "src": "photos/winter-3.jpg",
-      "title": "树梢的暖光"
+      "title": "树梢的暖光",
+      "thumb": "photos/thumb3.webp"
     },
     {
       "src": "photos/winter-4.jpg",
-      "title": "下雪的街角"
+      "title": "下雪的街角",
+      "thumb": "photos/thumb4.webp"
     },
     {
       "src": "photos/winter-5.jpg",
-      "title": "给你的礼物"
+      "title": "给你的礼物",
+      "thumb": "photos/thumb5.webp"
     },
     {
       "src": "photos/winter-6.jpg",
-      "title": "第一片雪花"
+      "title": "第一片雪花",
+      "thumb": "photos/thumb6.webp"
     },
     {
       "src": "photos/winter-7.jpg",
-      "title": "湖畔灯火"
+      "title": "湖畔灯火",
+      "thumb": "photos/thumb7.webp"
     }
   ]
 }
