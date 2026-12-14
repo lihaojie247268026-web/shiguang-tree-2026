@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#04071a">
+<meta name="robots" content="noindex">
+<title>星轨圣诞 · 极光之境</title>
+<meta name="description" content="伸出一到四指，在极光树、星涡、冰晶和爱心间切换。捏合抽出照片，挥手翻页，双掌拉开展开相册。">
+<link rel="icon" href="data:,">
+<link rel="modulepreload" href="nova.js?v=1">
+<link rel="stylesheet" href="nova.css?v=1">
+</head>
+<body data-mode="scene" data-shape="tree">
+<div class="sky"></div>
+<div id="screen"></div>
+<header>
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="19.8" ry="7.4" transform="rotate(-34 20 20)"/><path fill="currentColor" stroke="none" d="M20 1Q22 18 33 20Q22 22 20 39Q18 22 7 20Q18 18 20 1Z"/><circle cx="9" cy="8" r="1.6"/></svg>星轨圣诞</div>
+  <div class="tools">
+    <button id="play" aria-label="播放演示"><b class="triangle"></b><span>播放演示</span></button>
+    <button id="expand" aria-pressed="false" title="放大画面" aria-label="放大画面"><i data-i="maximize"></i><i data-i="minimize"></i></button>
+    <button id="help" aria-label="手势玩法"><i data-i="help"></i></button>
+    <button id="start"><i data-i="hand-stop"></i>开启手势</button>
+    <button id="stop" hidden><i data-i="x"></i>关闭手势</button>
+  </div>
+</header>
+<main id="stage">
+  <div id="caption"><h1>Aurora</h1><p id="counter"></p></div>
+  <div id="bounds"></div>
+  <div id="gallery" hidden></div>
+  <div id="solo" hidden>
+    <button class="arrow" id="prev" aria-label="上一张"><i data-i="chevron-left"></i></button>
+    <div id="slide"></div>
+    <button class="arrow" id="next" aria-label="下一张"><i data-i="chevron-right"></i></button>
+  </div>
+  <div id="loading" role="status">正在唤醒极光…</div>
+</main>
+<div id="flash"></div>
+<div id="shapes" role="group" aria-label="粒子形态">
+  <button data-form="tree" aria-pressed="true"><i data-i="christmas-tree"></i><span>极光树</span><kbd>1</kbd></button>
+  <button data-form="cloud" aria-pressed="false"><i data-i="galaxy"></i><span>星涡</span><kbd>2</kbd></button>
+  <button data-form="ring" aria-pressed="false"><i data-i="snowflake"></i><span>冰晶</span><kbd>3</kbd></button>
+  <button data-form="heart" aria-pressed="false"><i data-i="heart"></i><span>爱心</span><kbd>4</kbd></button>
+</div>
+<footer>
+  <div id="hint" role="status"></div>
+  <nav>
+    <button id="back" hidden><i data-i="chevron-left"></i><span>回到极光树</span></button>
+    <button id="draw" class="primary"><i data-i="pick"></i><span>唤出照片</span></button>
+    <button id="all"><i data-i="grid"></i>全部展开</button>
+  </nav>
+</footer>
+<div id="connection" role="status"></div>
+<aside id="camera-inset" hidden>
+  <video id="video" muted autoplay playsinline webkit-playsinline="true" x5-playsinline="true"></video>
+  <canvas id="overlay"></canvas>
+  <button id="hide-camera" aria-label="收起预览"><i data-i="eye-off"></i></button>
+  <button id="switch" aria-label="切换镜头"><i data-i="camera-rotate"></i></button>
+  <span id="gesture">启动中</span>
+</aside>
+<button id="preview" hidden>显示预览</button>
+<dialog id="guide">
+  <button id="close" aria-label="关闭"><i data-i="x"></i></button>
+  <h2>让星光跟着你的手</h2>
+  <p>看到手部金线后，收起拇指，从食指开始数。保持片刻切换形态，张开手掌左右移动，带动星轨旋转。</p>
+  <dl>
+    <dt>伸出 1 指 / 2 指</dt><dd>极光树 / 星涡</dd>
+    <dt>伸出 3 指 / 4 指</dt><dd>冰晶 / 爱心</dd>
+    <dt>拇指和食指捏成 OK</dt><dd>抽一张照片</dd>
+    <dt>张开手掌向左挥</dt><dd>下一张</dd>
+    <dt>张开手掌向右挥</dt><dd>上一张</dd>
+    <dt>双掌向两边拉开</dt><dd>全部展开</dd>
+    <dt>看照片时握拳</dt><dd>回到刚才的形态</dd>
+  </dl>
+  <p>点顶部四角图标放大画面，再点一次还原。拖动划出彗尾，轻触看照片，左右滑动翻页。电脑可按 1 至 4 切换形态，方向键翻页，Esc 返回。摄像头画面只在本机处理。</p>
+  <button id="try" class="primary">知道了</button>
+  <small>原作 · 抖音汽修二班瞳说　免费分享，禁止倒卖</small>
+</dialog>
+<script type="module" src="nova.js?v=1" onerror="document.getElementById('loading').textContent='加载中断，请刷新重试'"></script>
+</body>
+</html>
