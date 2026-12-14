@@ -15,7 +15,7 @@ svg{display:block;width:21px;height:21px;stroke:currentColor;stroke-width:1.6;st
 #flash{background:radial-gradient(ellipse closest-side,#ffedbf88,#99fad120 50%,transparent);opacity:0}
 #stage{pointer-events:auto;touch-action:none;cursor:grab}
 #stage:active{cursor:grabbing}
-#bounds{position:absolute;inset:13.8% 0 19.5%;pointer-events:none}
+#bounds{position:absolute;inset:10% 0 calc(var(--bottom) + 77px);transition:top .66s,bottom .66s;pointer-events:none}
 header,footer,#connection,aside,#preview{position:absolute;z-index:3}
 header{inset:max(env(safe-area-inset-top),3.5vh) var(--edge) auto;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
 .brand,.tools,nav{display:flex;align-items:center}
@@ -109,7 +109,6 @@ small{font-size:11px;display:block;text-align:center}
  #caption{top:max(9%,calc(env(safe-area-inset-top) + 50px))}
  h1{font-size:min(12.8vw,6.6vh)}
  body:not([data-mode=scene]) #caption{top:12%}
- #bounds{inset:19.5% 0 18%}
  #hint{font-size:13px;letter-spacing:.04em;gap:8px;margin-bottom:13px}
  #hint:before,#hint:after{width:23px}
  footer{width:100%}
@@ -142,7 +141,7 @@ small{font-size:11px;display:block;text-align:center}
 }
 @media(max-height:660px) and (orientation:portrait){
  :root{--bottom:14px}header{top:8px}
- h1{font-size:6vh}#bounds{top:19%;bottom:20%}
+ h1{font-size:6vh}
  #hint{margin-bottom:9px}nav button{height:43px;font-size:14px;padding:0 16px}
  #gallery{inset:20% 0 22%}
 }
@@ -155,7 +154,7 @@ small{font-size:11px;display:block;text-align:center}
  body:not([data-mode=scene]) h1{font-size:20px}
  #counter{font-size:12px;margin-top:0}
  #connection{font-size:11px}
- .arrow{width:40px;height:40px}#bounds{inset:13% 0 18%}
+ .arrow{width:40px;height:40px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
 #aurora canvas{position:absolute;inset:-5% -3% auto;width:106%;height:70%;opacity:.85;filter:blur(4px);mix-blend-mode:screen}
@@ -217,27 +216,103 @@ body[data-shape=heart] .sky{filter:hue-rotate(100deg) saturate(.86);opacity:.52}
  #shapes svg{width:17px;height:17px}
 }
 @media(orientation:portrait){
- #bounds{inset:18.8% 0 calc(var(--bottom) + 159px)}
- #shapes{display:flex;justify-content:space-between;width:min(93%,426px);top:auto;bottom:calc(var(--bottom) + 60px);left:50%;transform:translateX(-50%);gap:0;padding:4px;border-radius:40px;border:1px solid #fff4cc35;background:#02161f9e;backdrop-filter:blur(12px)}
+ #shapes{display:flex;justify-content:space-between;width:min(93%,426px);top:auto;bottom:calc(var(--bottom) + 52px);left:50%;transform:translateX(-50%);gap:0;padding:4px;border-radius:40px;border:1px solid #fff4cc35;background:#02161f9e;backdrop-filter:blur(12px)}
  #shapes button{height:39px;justify-content:center;padding:0 6px;flex:auto;font-size:14px;gap:6px}
  #shapes button span{min-width:0}#shapes kbd{display:none}
  #shapes svg{width:18px;height:18px}
- body[data-mode=scene] #hint{margin-bottom:76px}
- body[data-mode=scene] #connection{bottom:calc(var(--bottom) + 119px);padding:0 5px}
+ body[data-mode=scene] #connection{bottom:calc(var(--bottom) + 105px);padding:0 5px}
  body[data-mode=scene] #connection:not(:empty)~aside{bottom:calc(var(--bottom) + 154px)}
- body[data-mode=scene] aside,body[data-mode=scene] #preview{bottom:calc(var(--bottom) + 151px)}
+ body[data-mode=scene] aside,body[data-mode=scene] #preview{bottom:calc(var(--bottom) + 129px)}
  body[data-mode=scene].notified #hint{visibility:hidden}
  nav button{padding:0 18px}
 }
 @media(orientation:portrait) and (max-height:710px){
- #bounds{inset:18.5% 0 calc(var(--bottom) + 146px)}
- #shapes{bottom:calc(var(--bottom) + 51px)}
  #shapes button{height:35px;padding:0 3px;gap:5px}
- body[data-mode=scene] #hint{margin-bottom:62px}
  body[data-mode=scene] #connection{bottom:calc(var(--bottom) + 103px)}
  nav button{padding:0 13px;font-size:14px}
 }
 @media(max-width:355px){
  #shapes button{font-size:13px;gap:4px}
  nav button{padding:0 10px}
+}
+
+/* Keep the interaction controls outside the particle silhouette. */
+body[data-shape=tree] #aurora{filter:hue-rotate(28deg) saturate(.83)}
+body[data-shape=tree] .sky{filter:hue-rotate(14deg) saturate(.73);opacity:.42}
+body[data-shape=tree] .horizon{filter:hue-rotate(29deg)}
+.tools #expand{padding:0;width:43px}
+#expand[aria-pressed=false] svg+svg,#expand[aria-pressed=true] svg:first-child,body:not([data-mode=scene]) #expand{display:none}
+body[data-mode=scene] #caption{top:1.8%}
+body[data-mode=scene] h1{font-size:min(6.1vh,5vw)}
+body[data-mode=scene] footer{bottom:max(2.7vh,env(safe-area-inset-bottom))}
+body[data-mode=scene] #hint{margin-bottom:9px}
+@media(orientation:landscape) and (max-width:1090px){
+ body[data-mode=scene] h1{font-size:min(6.2vh,4.2vw)}
+ body[data-mode=scene] #caption{top:2.1%}
+ .tools #expand{width:35px;height:35px}
+}
+@media(orientation:landscape) and (max-height:590px){
+ #bounds{inset:11.5% 0 55px}
+ body[data-mode=scene] nav button{height:38px}
+ .tools #expand{width:30px;height:30px;border:0;background:none}
+}
+@media(orientation:portrait){
+ body[data-mode=scene]{--bottom:max(13px,env(safe-area-inset-bottom))}
+ body[data-mode=scene] #caption{top:max(6.9%,calc(env(safe-area-inset-top) + 47px))}
+ body[data-mode=scene] h1{font-size:min(10.4vw,5.2vh)}
+ #bounds{inset:max(13%,calc(env(safe-area-inset-top) + 87px)) 0 calc(var(--bottom) + 127px)}
+ body[data-mode=scene] footer{bottom:var(--bottom)}
+ body[data-mode=scene] #hint{margin-bottom:63px;font-size:12px}
+ body[data-mode=scene] nav button{height:44px}
+ .tools #expand{width:33px;border:0;padding:0;background:none}
+ .tools{gap:4px}
+}
+@media(orientation:portrait) and (max-height:710px){
+ #bounds{inset:max(13%,calc(env(safe-area-inset-top) + 80px)) 0 calc(var(--bottom) + 120px)}
+ body[data-mode=scene] #hint{margin-bottom:58px}
+ #shapes{bottom:calc(var(--bottom) + 49px)}
+ body[data-mode=scene] nav button{height:41px}
+}
+@media(max-width:389px){
+ .tools{gap:1px}
+ .tools #expand,.tools #help,.tools #play{width:30px}
+ .brand{letter-spacing:.08em;white-space:nowrap;font-size:15px}
+}
+@media(max-width:340px),(orientation:landscape) and (max-width:734px){
+ .brand svg{display:none}
+ .tools #expand{width:28px}
+}
+body[data-mode=scene].playing #bounds{bottom:3%}
+body[data-mode=scene].immersive #bounds{inset:2% 0}
+body[data-mode=scene]:is(.immersive,.playing) footer,
+body[data-mode=scene]:is(.immersive,.playing) #shapes,
+body[data-mode=scene].immersive .brand,
+body[data-mode=scene].immersive #caption,
+body[data-mode=scene].immersive .tools button:not(#expand){display:none}
+body[data-mode=scene].immersive header{justify-content:flex-end}
+body[data-mode=scene].immersive .tools #expand{background:#07172491;border:1px solid #fff2cc4a}
+body[data-mode=scene].immersive aside,body[data-mode=scene].immersive #preview{bottom:max(15px,env(safe-area-inset-bottom))}
+
+#dedication{display:flex;align-items:center;justify-content:center;gap:15px;color:#ffe2a5;letter-spacing:.35em;font:600 clamp(16px,2.35vh,30px)/1.48 "Songti SC","SimSun",serif;text-shadow:0 2px 6px #010c22,0 0 17px #ffbe57c9}
+#dedication::before,#dedication::after{content:"";width:55px;height:11px;background:linear-gradient(90deg,transparent,#ffd987);clip-path:polygon(0 46%,80% 46%,89% 36%,92% 0,95% 36%,100% 50%,95% 64%,92% 100%,89% 64%,80% 54%,0 54%)}
+#dedication::after{transform:scaleX(-1);margin-left:-.35em}
+body:not([data-mode=scene]) #dedication{display:none}
+body.personal[data-mode=scene] h1{font-size:min(4.6vh,4.1vw);margin-top:3px}
+body.personal #bounds{top:11.6%}
+body[data-mode=scene].immersive.personal #caption{display:block;top:max(1.9%,env(safe-area-inset-top))}
+body[data-mode=scene].immersive.personal h1{display:none}
+body[data-mode=scene].immersive.personal #bounds{top:max(6%,calc(env(safe-area-inset-top) + 33px))}
+@media(orientation:portrait){
+ body.personal[data-mode=scene] h1{font-size:min(8.4vw,3.8vh);margin-top:1px}
+ #dedication{font-size:clamp(17px,2.5vh,25px);gap:12px}
+ #dedication::before,#dedication::after{width:39px}
+ body.personal #bounds{top:max(16.3%,calc(env(safe-area-inset-top) + 101px))}
+}
+@media(max-height:590px) and (orientation:landscape){
+ body.personal[data-mode=scene] #caption{top:3.5%}
+ body.personal[data-mode=scene] h1{display:none}
+ #dedication::before,#dedication::after{width:33px}
+}
+@media(max-width:640px) and (orientation:landscape){
+ #dedication::before,#dedication::after{display:none}
 }

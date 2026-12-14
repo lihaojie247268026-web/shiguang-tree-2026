@@ -8,9 +8,9 @@
 <title>冬夜来信 · 星光相册</title>
 <meta name="description" content="伸出一到四指，在圣诞树、星光云、花环和爱心间切换。捏合抽出照片，挥手翻页，双掌拉开展开相册。">
 <link rel="icon" href="data:,">
-<link rel="modulepreload" href="aurora.js?v=2">
+<link rel="modulepreload" href="aurora.js?v=3">
 <link rel="preload" as="font" href="../vendor/great-vibes/great-vibes-latin-400-normal.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="demo.css?v=2">
+<link rel="stylesheet" href="demo.css?v=3">
 </head>
 <body data-mode="scene" data-shape="tree">
 <div class="sky"></div>
@@ -21,13 +21,14 @@
   <div class="brand"><i data-i="snowflake"></i>冬夜来信</div>
   <div class="tools">
     <button id="play" aria-label="播放演示"><b class="triangle"></b><span>播放演示</span></button>
+    <button id="expand" aria-pressed="false" title="放大画面" aria-label="放大画面"><i data-i="maximize"></i><i data-i="minimize"></i></button>
     <button id="help" aria-label="手势玩法"><i data-i="help"></i></button>
     <button id="start"><i data-i="hand-stop"></i>开启手势</button>
     <button id="stop" hidden><i data-i="x"></i>关闭手势</button>
   </div>
 </header>
 <main id="stage">
-  <div id="caption"><h1>Merry Christmas</h1><p id="counter"></p></div>
+  <div id="caption"><div id="dedication" hidden></div><h1>Merry Christmas</h1><p id="counter"></p></div>
   <div id="bounds"></div>
   <div id="gallery" hidden></div>
   <div id="solo" hidden>
@@ -74,10 +75,10 @@
     <dt>双掌向两边拉开</dt><dd>全部展开</dd>
     <dt>看照片时握拳</dt><dd>回到刚才的形态</dd>
   </dl>
-  <p>轻触粒子看照片，左右滑动翻页。电脑可按 1 至 4 切换形态，方向键翻页，Esc 返回。摄像头画面只在本机处理。</p>
+  <p>点顶部四角图标放大画面，再点一次还原。轻触粒子看照片，左右滑动翻页。电脑可按 1 至 4 切换形态，方向键翻页，Esc 返回。摄像头画面只在本机处理。</p>
   <button id="try" class="gold">知道了</button>
   <small>原作 · 抖音汽修二班瞳说　免费分享，禁止倒卖</small>
 </dialog>
-<script type="module" src="aurora.js?v=2" onerror="document.getElementById('loading').textContent='加载中断，请刷新重试'"></script>
+<script type="module" src="aurora.js?v=3" onerror="document.getElementById('loading').textContent='加载中断，请刷新重试'"></script>
 </body>
 </html>

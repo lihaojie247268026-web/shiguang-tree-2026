@@ -16,6 +16,15 @@ document.querySelectorAll('[data-i]').forEach(el=>{
 });
 
 const body=document.body, hint=$('hint'), slide=$('slide'), gallery=$('gallery');
+// The recipient travels only in the link's fragment, never in a server request.
+function dedicate(){
+  const name=new URLSearchParams(location.hash.slice(1)).get('to')?.trim();
+  $('dedication').textContent=name?Array.from(name).slice(0,8).join('')+'专属':'';
+  $('dedication').hidden=!name;
+  body.classList.toggle('personal',!!name);
+}
+dedicate();
+addEventListener('hashchange',dedicate);
 const shapes=Array.from($('shapes').querySelectorAll('button'));
 const greetings=['Merry Christmas','Starry Night','Christmas Wishes','With Love'];
 const sceneHint=()=>body.classList.contains('tracking')?'1 至 4 指切换形态 · 比 OK 抽照片':'轻触粒子或比 OK，抽取一张照片';
@@ -141,6 +150,13 @@ $('play').onclick=()=>{
   }
   advance();
 };
+function zoom(){
+  const on=body.classList.toggle('immersive');
+  const button=$('expand');
+  button.setAttribute('aria-pressed',String(on));
+  button.title=button.ariaLabel=on?'还原画面':'放大画面';
+}
+$('expand').onclick=()=>{cancel();zoom()};
 $('help').onclick=()=>{cancel();$('guide').showModal()};
 $('try').onclick=$('close').onclick=()=>$('guide').close();
 $('start').addEventListener('click',cancel);
@@ -149,7 +165,10 @@ document.addEventListener('keydown',e=>{
   if(/^[1-4]$/.test(e.key)){
     cancel();choose(Number(e.key)-1);show('scene');
   }
-  if(e.key==='Escape')act('scene');
+  if(e.key==='Escape'){
+    if(mode==='scene'&&body.classList.contains('immersive'))zoom();
+    else act('scene');
+  }
   if(e.key==='ArrowRight')act('next');
   if(e.key==='ArrowLeft')act('prev');
 });
