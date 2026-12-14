@@ -129,9 +129,65 @@ for(let i=0;i<1360;i++){
   const t=rand(),a=t*tau*1.76-.7,r=1.71+t*.65;
   mote(r*cos(a),-1.3-.81*t+sin(a)*.095+jitter()*.02,r*sin(a),gold,i%50?3.5:21,i%50?3:1,.65);
 }
-field({position:[pos,3],tone:[tint,3],trait:[info,4],orbit:[halo,3]},
-  {time,open,pixel,spin,pulse,aspect,intro,direction,wall,pitch:{get value(){return tilt}}},`
+// Each star keeps its identity across all four arrangements.
+const cloud=[],wreath=[],heart=[];
+for(let i=0;i<pos.length/3;i++){
+  const u=rand(),theta=rand()*tau,kind=info[4*i+1];
+  const line=kind===3,outer=kind===4;
+  // Three spiral arms and two very fine inclined orbits.
+  const radius=1.94*Math.pow(rand(),.68);
+  const angle=i%3*tau/3+3.56*Math.log(.35+radius)+jitter()*(line?.12:.56);
+  const haze=(.12+.39*u)*rand()**2;
+  if(outer){
+    const r=(i%2===0?2.04:1.71)+jitter()*.027;
+    cloud.push(r*cos(theta),r*sin(theta),.26*cos(2*theta)+jitter()*.03,2+i%2);
+  }else{
+    cloud.push(radius*cos(angle)+jitter()*haze,radius*sin(angle)+jitter()*haze,
+      jitter()*(haze+.13+Math.exp(-radius*3)*.65),radius/2.08);
+  }
+
+  // Bunched evergreen tips, a twisted gold cord, a velvet bow and a suspended star.
+  if(u<.13){
+    const side=i%2?1:-1,t=rand(),h=jitter();
+    if(u<.015){
+      wreath.push(.15*sin(theta)*t,1.49+.145*cos(theta)*t,.59,4);
+    }else if(u<.055){
+      wreath.push(side*(.05+.35*t+.14*h+.055*sin(t*6)),1.46-.66*t+.095*Math.abs(h),.47+.047*sin(t*5),3);
+    }else{
+      const y=(.13+.55*t)*h;
+      wreath.push(side*(.045+.62*t-.5*y*y),1.54+.155*t+y,.47+.11*sin(t*PI)+.08*sin(y*13),3);
+    }
+  }else if(u<.182){
+    if(u<.138)wreath.push(jitter()*.015,.59+rand()*.6,.09,5);
+    else{
+      const a=PI*(i%6)/3,t=rand(),branch=Math.floor(i/6)%3===0?0:.165*rand();
+      const y=branch?(.21+(Math.floor(i/6)%2)*.135+branch*.69):.55*t;
+      const x=branch*(rand()<.5?1:-1);
+      wreath.push(x*cos(a)-y*sin(a)+jitter()*.032,y*cos(a)+x*sin(a)+jitter()*.032,.09,5);
+    }
+  }else if(outer){
+    const r=2.01+jitter()*(i%2?.24:.019);
+    wreath.push(r*cos(theta),r*sin(theta),jitter()*.14,2);
+  }else{
+    const a=theta*14+sin(3*theta)+jitter()*.23;
+    const r=line?1.49+.36*cos(a):1.49+.405*jitter()*2+.05*cos(39*theta);
+    const z=line?.36*sin(a):jitter()*.51;
+    wreath.push(r*cos(theta),r*sin(theta),z,line?1:0);
+  }
+
+  // A rounded heart shell with two interlaced strands and an expanding echo.
+  const q=jitter()*2,scale=line?.9+.05*sin(7*theta+(i%2)*PI):outer?1:.34+.66*Math.sqrt(1-q*q);
+  const x=1.83*sin(theta)**3;
+  const y=.116*(13*cos(theta)-5*cos(2*theta)-2*cos(3*theta)-cos(4*theta))+.2;
+  const spread=line||outer?.018:.15;
+  heart.push(scale*x+jitter()*spread,scale*y+jitter()*spread,line?.51*cos(7*theta):outer?0:q*.69,theta);
+}
+const mixShape={value:new T.Vector4(1,0,0,0)}, morph={value:0}, beat={value:0}, turnByHand={value:0};
+field({galaxy:[cloud,4],garland:[wreath,4],love:[heart,4],position:[pos,3],tone:[tint,3],trait:[info,4],orbit:[halo,3]},
+  {weights:mixShape,morph,beat,twist:turnByHand,time,open,pixel,spin,pulse,aspect,intro,direction,wall,pitch:{get value(){return tilt}}},`
   uniform float time,open,pixel,spin,pulse,aspect,intro,direction,wall,pitch;
+  uniform vec4 weights;uniform float morph,beat,twist;
+  attribute vec4 galaxy,garland,love;
   attribute vec3 tone,orbit;attribute vec4 trait;
   varying vec3 color;varying float kind;
   mat2 turn(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
@@ -145,21 +201,76 @@ field({position:[pos,3],tone:[tint,3],trait:[info,4],orbit:[halo,3]},
     p.xz=turn(spin+(kind==4.?time*.22:0.))*p.xz;
     p.yz=turn(.086+pitch)*p.yz;
     p.y+=.014*sin(phase*.57);
+    vec3 lamp=tone;
+    vec3 tint=mix(vec3(1.,.75,.36),vec3(.52,.91,1.),step(.6,fract(seed*5.)));
+    float gain=1.;
+    p*=weights.x;lamp*=weights.x;
+    if(weights.y>0.){
+      vec3 c=galaxy.xyz;
+      float rad=galaxy.w;
+      c.xy=turn(time*.245+.19*sin(.56*time+rad*4.)+twist)*c.xy;
+      c.yz=turn(.71+pitch+.12*sin(time*.44)+(rad>1.5?(rad-2.5)*.57:0.))*c.yz;
+      c.xy=turn(.41)*c.xy;
+      c*=min(1.23,.76+aspect*.33);
+      p+=c*weights.y;
+      vec3 blue=mix(vec3(.36,.24,.95),vec3(.07,.73,1.),fract(seed*13.));
+      vec3 col=mix(vec3(1.,.58,.25),blue,smoothstep(.09,.53,rad));
+      if(kind==1.||kind==2.)col=tint;
+      if(kind==3.)col=mix(vec3(.44,.78,1.),vec3(1.,.53,.26),step(.56,fract(seed*2.)));
+      if(rad>1.5)col=mix(tint,vec3(.22,.47,1.),.45);
+      lamp+=col*weights.y;
+      gain+=weights.y*(rad>1.5?-.25:-.38+.16*rad);
+    }
+    if(weights.z>0.){
+      vec3 c=garland.xyz;
+      float tag=garland.w;
+      if(tag==5.)c.x+=.078*sin(1.63*time)*(1.-c.y/1.2);
+      if(tag==2.)c.xy=turn(time*.13)*c.xy;
+      if(tag<2.)c.xy=turn(.045*sin(.84*time))*c.xy;
+      c.xz=turn(.13*sin(time*.91)+twist*.46)*c.xz;
+      c.yz=turn(pitch*.75)*c.yz;
+      p+=c*weights.z;
+      vec3 col=mix(vec3(.035,.52,.22),vec3(.09,.76,.6),fract(seed*7.));
+      if(kind==1.)col=tint;
+      if(kind==2.)col=vec3(1.,.019,.028);
+      if(tag==1.||tag==2.)col=vec3(1.,.54,.12);
+      if(tag==3.)col=vec3(1.,.013,.033);
+      if(tag==4.)col=vec3(1.,.66,.18);
+      if(tag==5.)col=vec3(.73,.97,1.);
+      float sweep=pow(max(0.,cos(atan(c.y,c.x)-time*1.62)),14.);
+      lamp+=col*weights.z;
+      gain+=weights.z*(tag==2.?-.48:tag==3.?-.12:tag==5.?-.18:.08+sweep*.73);
+    }
+    if(weights.w>0.){
+      vec3 h=love.xyz;
+      float echo=fract(.55*time);
+      h*=1.+beat*.065;
+      if(kind==4.)h.xy*=1.+.38*echo;
+      h.xz=turn(twist*.5+.19*sin(.83*time))*h.xz;
+      h.yz=turn(pitch*.74)*h.yz;
+      p+=h*weights.w;
+      float trace=pow(max(0.,cos(love.w*2.-time*2.9)),10.);
+      vec3 col=mix(vec3(.95,.014,.11),vec3(.94,.16,.49),fract(seed*8.));
+      if(kind==3.)col=mix(vec3(1.,.2,.24),vec3(1.,.75,.27),trace);
+      if(kind==1.||kind==2.)col=vec3(1.,.64,.46);
+      lamp+=col*weights.w;
+      gain+=weights.w*(kind==4.?-.97+.91*(1.-echo):-.16+.36*beat+trace*.45);
+    }
     float front=smoothstep(-.65,.65,p.z);
     vec3 ring=orbit;
     ring.xy=turn(time*.115+direction*pulse*1.13+wall*.55)*ring.xy;
     ring.x*=mix(aspect,aspect*1.25,wall);
     ring.y*=1.-wall*.06;
     p=mix(p,ring,open);
-    float force=swirl*1.2+pulse*.63+(1.-intro)*2.5;
+    float force=swirl*1.2+pulse*.47+morph*.58+(1.-intro)*2.5;
     p.xy=turn(force*(.8+seed*.27)*direction)*p.xy;
     p.xy+=force*vec2(sin(seed),cos(seed))*(.6+fract(seed*23.)*2.);
     p.z+=force*2.18*sin(seed*8.);
     float bright=mix(.32,1.,front);
     if(kind==3.)bright=mix(.17,1.18,front);
     if(kind==4.)bright=.72;
-    vec3 lamp=mix(tone,mod(seed,1.)>.58?vec3(1.,.65,.21):vec3(.14,.72,.63),open*.77);
-    color=lamp*trait.w*mix(bright,.36-wall*.13,open)*(.5+.73*blink)*(.32+.68*intro);
+    lamp=mix(lamp,mod(seed,1.)>.58?vec3(1.,.65,.21):vec3(.14,.72,.63),open*.77);
+    color=lamp*trait.w*mix(bright*gain,.36-wall*.13,open)*(.5+.73*blink)*(.32+.68*intro);
     if(kind==1.)color*=1.37;
     if(kind==3.)color*=1.+.7*pow(max(0.,cos(position.y*6.+time*3.)),12.);
     vec4 view=modelViewMatrix*vec4(p,1.);
@@ -215,6 +326,10 @@ light(crown,glow,0xffca57,.87,.87,.8);
 const star=light(crown,starMap,0xffedac,.61,.61);
 star.material.rotation=0;
 const mist=light(scene,glow,0x1cb48a,4.3,4.65,.36);mist.position.z=-.45;
+const core=light(scene,glow,0xffecd9,1.18,1.18,0);
+const ray=light(scene,glow,0xffc776,3.86,.067,0);
+const nebula=light(scene,glow,0x6376ff,7.4,4.26,0);
+const ruby=light(scene,glow,0xff2468,5.8,5.6,0);
 const lake=light(scene,glow,0xffbb41,5,.46,.72);lake.position.y=-2.04;
 const cometMat=new T.LineBasicMaterial({color:0xffd889,transparent:true,opacity:.47,blending:T.AdditiveBlending,depthWrite:false});
 const rings=new T.Group();scene.add(rings);
@@ -272,12 +387,20 @@ const trails=new T.LineSegments(trailGeo,new T.ShaderMaterial({
 trails.frustumCulled=false;scene.add(trails);
 
 let target=0,showAll=0,born=performance.now(),last=born,burst=-20,elapsed=0;
+const startMix=new T.Vector4(),endMix=new T.Vector4(1,0,0,0);
+let mixTime=1,manual=0;
+export function selectShape(id){
+  startMix.copy(mixShape.value);
+  endMix.set(id===0?1:0,id===1?1:0,id===2?1:0,id===3?1:0);
+  mixTime=0;manual=0;tiltGoal=0;drift=0;
+  burst=elapsed;
+}
 export function change(mode,dir=1){
-  target=mode==='tree'?0:1;showAll=mode==='all'?1:0;direction.value=dir;
+  target=mode==='scene'?0:1;showAll=mode==='all'?1:0;direction.value=dir;
   burst=elapsed;rotGoal+=dir*.62;tiltGoal=0;
   if(!reduce)$('flash').animate([{opacity:0},{opacity:.57,offset:.22},{opacity:0}],{duration:690});
 }
-export function drag(x,y){rotGoal+=x*.013;tiltGoal=Math.max(-.34,Math.min(.36,tiltGoal+y*.004))}
+export function drag(x,y){rotGoal+=x*.013;manual+=x*.012;tiltGoal=Math.max(-.34,Math.min(.36,tiltGoal+y*.004))}
 export function guide(value){drift=value}
 function loop(now){
   requestAnimationFrame(loop);
@@ -287,16 +410,31 @@ function loop(now){
   if(!reduce)rotGoal+=dt*.14;
   rot+=(rotGoal+drift-rot)*follow;tilt+=(tiltGoal-tilt)*follow;spin.value=rot;
   const age=elapsed-burst;
+  mixTime=reduce?1:clamp(mixTime+dt/1.48);
+  const t=mixTime*mixTime*(3-2*mixTime);
+  mixShape.value.lerpVectors(startMix,endMix,t);
+  morph.value=Math.sin(t*PI);
+  const phase=time.value*tau*.55;
+  beat.value=reduce?0:Math.max(0,cos(phase))**16+.53*Math.max(0,cos(phase-1.31))**19;
+  const twist=mixShape.value.y>.5?manual:Math.max(-1,Math.min(1,manual));
+  turnByHand.value+=(twist+drift-turnByHand.value)*follow;
   intro.value=reduce?1:1-Math.pow(1-clamp((now-born)/1750),3);
   open.value+=Math.sign(target-open.value)*Math.min(Math.abs(target-open.value),reduce?1:dt*1.07);
   wall.value+=(showAll-wall.value)*follow;
   pulse.value=reduce?0:sin(PI*clamp(age/.87));
   shock.value=clamp(age/1.34);blast.visible=shock.value<1&&!reduce;
   trails.visible=blast.visible&&shock.value<.76;
-  const weight=1-open.value;
+  const weight=(1-open.value)*mixShape.value.x;
   crown.scale.setScalar(weight*intro.value*(1+.045*sin(time.value*3)));
   mist.material.opacity=.24*weight;lake.material.opacity=.64*weight;
   cometMat.opacity=.42*weight;
+  const {y:galaxy,z:garland,w:love}=mixShape.value;
+  const visible=1-open.value;
+  core.material.opacity=(galaxy*.96+garland*.36)*visible;
+  ray.material.opacity=(galaxy*.88+garland*.33)*visible;
+  nebula.material.opacity=galaxy*.72*visible;
+  nebula.material.rotation=.41;
+  ruby.material.opacity=love*(.44+.35*beat.value)*visible;
   if(!reduce)sky.style.transform='translate('+2.3*sin(elapsed*.22)+'%, '+2.1*cos(elapsed*.33)+'%) scale(1.08)';
   renderer.render(scene,camera);
 }

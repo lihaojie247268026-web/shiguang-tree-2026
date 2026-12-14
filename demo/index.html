@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#041618">
 <meta name="robots" content="noindex">
 <title>冬夜来信 · 星光相册</title>
-<meta name="description" content="轻触圣诞树，抽出一张冬日照片。挥手翻页，拉开双掌，看星光里的七个瞬间。">
+<meta name="description" content="伸出一到四指，在圣诞树、星光云、花环和爱心间切换。捏合抽出照片，挥手翻页，双掌拉开展开相册。">
 <link rel="icon" href="data:,">
-<link rel="modulepreload" href="aurora.js?v=1">
+<link rel="modulepreload" href="aurora.js?v=2">
 <link rel="preload" as="font" href="../vendor/great-vibes/great-vibes-latin-400-normal.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="demo.css?v=1">
+<link rel="stylesheet" href="demo.css?v=2">
 </head>
-<body data-mode="tree">
+<body data-mode="scene" data-shape="tree">
 <div class="sky"></div>
 <div id="aurora"></div>
 <div class="horizon"></div>
@@ -38,10 +38,16 @@
   <div id="loading" role="status">正在点亮星光…</div>
 </main>
 <div id="flash"></div>
+<div id="shapes" role="group" aria-label="粒子形态">
+  <button data-form="tree" aria-pressed="true"><i data-i="christmas-tree"></i><span>圣诞树</span><kbd>1</kbd></button>
+  <button data-form="cloud" aria-pressed="false"><i data-i="galaxy"></i><span>星光云</span><kbd>2</kbd></button>
+  <button data-form="ring" aria-pressed="false"><i data-i="circle-dashed"></i><span>花环</span><kbd>3</kbd></button>
+  <button data-form="heart" aria-pressed="false"><i data-i="heart"></i><span>爱心</span><kbd>4</kbd></button>
+</div>
 <footer>
   <div id="hint" role="status"></div>
   <nav>
-    <button id="back" hidden><i data-i="christmas-tree"></i>回到树</button>
+    <button id="back" hidden><i data-i="chevron-left"></i><span>回到圣诞树</span></button>
     <button id="draw" class="gold"><i data-i="pick"></i><span>抽一张照片</span></button>
     <button id="all"><i data-i="grid"></i>全部展开</button>
   </nav>
@@ -58,18 +64,20 @@
 <dialog id="guide">
   <button id="close" aria-label="关闭"><i data-i="x"></i></button>
   <h2>用手翻开冬夜</h2>
-  <p>打开手势后，把手掌和手腕放进小窗。看见金色连线，就可以开始。</p>
+  <p>看到手部金线后，收好拇指，从食指开始数。左右手都能用，保持片刻即可切换形态。</p>
   <dl>
-    <dt>比 OK，或伸出两指</dt><dd>抽一张照片</dd>
+    <dt>伸出 1 指 / 2 指</dt><dd>圣诞树 / 星光云</dd>
+    <dt>伸出 3 指 / 4 指</dt><dd>花环 / 爱心</dd>
+    <dt>拇指和食指捏成 OK</dt><dd>抽一张照片</dd>
     <dt>张开手掌向左挥</dt><dd>下一张</dd>
     <dt>张开手掌向右挥</dt><dd>上一张</dd>
     <dt>双掌向两边拉开</dt><dd>全部展开</dd>
-    <dt>握拳</dt><dd>回到圣诞树</dd>
+    <dt>看照片时握拳</dt><dd>回到刚才的形态</dd>
   </dl>
-  <p>也可以点树、在照片上左右滑动，或点「全部展开」。电脑支持方向键翻页，Esc 返回。摄像头画面只在本机处理。</p>
+  <p>轻触粒子看照片，左右滑动翻页。电脑可按 1 至 4 切换形态，方向键翻页，Esc 返回。摄像头画面只在本机处理。</p>
   <button id="try" class="gold">知道了</button>
   <small>原作 · 抖音汽修二班瞳说　免费分享，禁止倒卖</small>
 </dialog>
-<script type="module" src="aurora.js?v=1" onerror="document.getElementById('loading').textContent='加载中断，请刷新重试'"></script>
+<script type="module" src="aurora.js?v=2" onerror="document.getElementById('loading').textContent='加载中断，请刷新重试'"></script>
 </body>
 </html>

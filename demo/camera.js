@@ -115,12 +115,14 @@ function pose(p){
   return ['握拳','一指','两指','三指','四指'][count];
 }
 
-export function enableGestures({act,moveHand}){
+export function enableGestures({act,moveHand,chooseByHand}){
   let session=0,timer,timeout,facing='user',running=false;
   const advice=/MicroMessenger/i.test(navigator.userAgent)?'点微信右上角「···」，选择在浏览器打开':'试试切换镜头，或用系统浏览器打开';
   function status(short,text){
     $('gesture').textContent=short;
     $('connection').textContent=text;
+    document.body.classList.toggle('notified',Boolean(text));
+
   }
   function minimize(hide){
     $('camera-inset').classList.toggle('mini',hide);$('preview').hidden=!hide;
@@ -179,7 +181,7 @@ export function enableGestures({act,moveHand}){
       const model=await engine;
       if(id!==session)return;
       clearTimeout(timeout);
-      status('寻找手掌','比 OK 或伸出两指，抽一张照片');
+      status('寻找手掌','伸 1 至 4 指换形态，捏合看照片');
       let dark=false,candidate='',stable=0,active='',lastSeen=performance.now(),miss=0,blank=0,cropped=false;
       let trail=[],cooldown=0;
       function detect(){
@@ -220,7 +222,7 @@ export function enableGestures({act,moveHand}){
             trail=[];
             if(active==='张开手掌')moveHand(0);
             active=candidate='';stable=0;
-            status('寻找手掌',dark?'取景过暗，试试切换镜头或换到亮处':gap>7500?advice:gap>2400?'移到亮处，手掌靠近一些，露出手腕':'比 OK 或伸出两指，抽一张照片');
+            status('寻找手掌',dark?'取景过暗，试试切换镜头或换到亮处':gap>7500?advice:gap>2400?'移到亮处，手掌靠近一些，露出手腕':'伸 1 至 4 指换形态，捏合看照片');
           }
         }else{
           lastSeen=t;miss=0;dark=false;
@@ -236,7 +238,8 @@ export function enableGestures({act,moveHand}){
           const x=mirror?1-first[9].x/W:first[9].x/W;
           if(name!==candidate){candidate=name;stable=0}
           const busy=document.querySelector('dialog[open]')||document.body.classList.contains('playing');
-          if(!busy&&hands.length===1&&['张开手掌','四指'].includes(name)&&t>cooldown){
+          const inScene=document.body.dataset.mode==='scene';
+          if(!inScene&&!busy&&hands.length===1&&['张开手掌','四指'].includes(name)&&t>cooldown){
             trail=trail.filter(sample=>t-sample.t<640);
             trail.push({x,t});
             if(trail.length>=3&&Math.abs(x-trail[0].x)>.165){
@@ -248,10 +251,16 @@ export function enableGestures({act,moveHand}){
           if(++stable>=3){
             if(name!==active){
               moveHand(0);active=name;
-              const action={'握拳':'tree','两指':'pick','捏合':'pick','双掌拉开':'all','双掌合拢':'tree'}[name];
-              if(action&&!busy)act(action);
+              if(!busy){
+                const n=['一指','两指','三指','四指'].indexOf(name);
+                if(inScene&&n>=0)chooseByHand(n);
+                else if(name==='握拳'||name==='双掌合拢'){
+                  if(inScene)chooseByHand(0);else act('scene');
+                }else if(name==='捏合')act('pick');
+                else if(name==='双掌拉开')act('all');
+              }
             }
-            if(!busy&&name==='张开手掌')moveHand((x-.5)*1.5);
+            if(!busy&&inScene&&name==='张开手掌')moveHand((x-.5)*1.5);
             if(t>cooldown)status(name,'');
           }else if(!active&&t>cooldown)status('已看到手','');
         }
