@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#190919">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>一颗星的礼物 · Merry Christmas</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="rose.css?v=1">
+<link rel="modulepreload" href="rose.js?v=1">
+<link rel="preload" as="font" href="../vendor/great-vibes/great-vibes-latin-400-normal.woff2" type="font/woff2" crossorigin>
+</head>
+<body data-mode="scene" class="opening">
+<main id="world" aria-label="星星雨中的圣诞树，拖动可旋转">
+  <div id="frame"></div><div id="loading">正在点亮星光…</div>
+</main>
+<header>
+  <div id="seal"><i data-icon="spark"></i><span id="who">圣诞来信</span></div>
+  <div id="tools">
+    <button id="skip">跳过片头</button>
+    <button id="music" title="开启音乐" aria-label="开启音乐" aria-pressed="false"><i data-icon="note"></i></button>
+    <button id="zoom" title="沉浸模式" aria-label="沉浸模式" aria-pressed="false"><i data-icon="maximize"></i><i data-icon="minimize"></i></button>
+    <button id="help" aria-label="玩法" title="玩法"><i data-icon="help"></i></button>
+  </div>
+</header>
+<div id="note">
+  <h1>Merry Christmas</h1>
+  <div class="divider"><i data-icon="star"></i></div>
+  <div id="wishes"></div>
+</div>
+<button id="gift" aria-label="重放礼物开场" title="重放礼物开场"></button>
+<section id="album" hidden aria-label="我的照片">
+  <button id="back" aria-label="回到圣诞树"><i data-icon="x"></i></button>
+  <h2 id="albumTitle">我的相册</h2>
+  <div id="photos" hidden></div>
+  <div id="single" hidden>
+    <button id="prev" aria-label="上一张"><i data-icon="chevron-left"></i></button>
+    <img id="picture" draggable="false" alt="当前选择的照片">
+    <button id="next" aria-label="下一张"><i data-icon="chevron-right"></i></button>
+  </div>
+  <div class="actions">
+    <button id="more" class="pearl"><i data-icon="photo-plus"></i>添加照片</button>
+    <button id="all"><i data-icon="grid"></i>看全部</button>
+    <button id="remove"><i data-icon="trash"></i>移除</button>
+  </div>
+  <p id="privacy">照片只在这台设备上显示，不会上传。</p>
+</section>
+<input id="picker" type="file" accept="image/*" multiple hidden>
+<footer>
+  <button id="restart"><i data-icon="again"></i>重播</button>
+  <button id="choose" class="pearl"><i data-icon="photo-plus"></i><span>添加照片</span></button>
+  <button id="start"><i data-icon="hand-stop"></i>开启手势</button>
+  <button id="stop" hidden><i data-icon="x"></i>关闭手势</button>
+</footer>
+<div id="connection" role="status"></div><div id="toast" role="status"></div>
+<aside id="camera-inset" hidden>
+  <video id="video" muted autoplay playsinline webkit-playsinline="true" x5-playsinline="true"></video>
+  <canvas id="overlay"></canvas>
+  <button id="hide-camera" aria-label="收起预览"><i data-icon="eye-off"></i></button>
+  <button id="switch" aria-label="切换镜头"><i data-icon="camera-rotate"></i></button>
+  <span id="gesture">启动中</span>
+</aside>
+<button id="preview" hidden>显示预览</button>
+<dialog id="guide">
+  <button id="close" aria-label="关闭"><i data-icon="x"></i></button>
+  <h2>点亮这颗星</h2>
+  <p>点礼盒重播开场。拖动旋转圣诞树，轻触树身点亮爱心。点顶部音符，听一段八音盒旋律。</p>
+  <p>点「添加照片」选择自己的图片，可以多选。照片保存在当前浏览器，转发链接不会带上照片。移除照片只会移除这里的副本。</p>
+  <dl>
+    <dt>伸出一指 / 两指</dt><dd>圣诞树 / 爱心</dd>
+    <dt>张开手掌平移</dt><dd>旋转星光</dd>
+    <dt>比 OK / 双掌拉开</dt><dd>看一张 / 看全部</dd>
+    <dt>左右挥手或滑动</dt><dd>翻看照片</dd>
+    <dt>握拳</dt><dd>回到圣诞树</dd>
+  </dl>
+  <p>隔空操作请先开启手势。摄像头画面只在本机处理。</p>
+  <button id="ok" class="pearl">知道了</button>
+  <small>基于拾光圣诞 · 原作 抖音汽修二班瞳说　免费分享，禁止倒卖</small>
+</dialog>
+<script type="module" src="rose.js?v=1" onerror="document.getElementById('loading').textContent='加载中断，请刷新重试'"></script>
+</body>
+</html>
