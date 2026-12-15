@@ -1,0 +1,18 @@
+body[data-sky=bloom] main{background:radial-gradient(ellipse at 35% 47%,#9e244538,transparent 50%),radial-gradient(ellipse at 78% 12%,#842f4833,transparent 60%),linear-gradient(155deg,#170611,#22091b 51%,#10030e)}
+body[data-sky=bloom] h1{color:#ffe5dd}
+body[data-sky=bloom] .pearl{background:linear-gradient(112deg,#fff1cf,#ffd1ce 43%,#ffa3bf)}
+body[data-sky=comet]{--ink:#f3f1ff;--glass:#151d4e9e;--line:#c3cfff50;background:#080920}
+body[data-sky=comet] main{background:radial-gradient(ellipse at 12% 5%,#3e88ac36,transparent 52%),radial-gradient(ellipse at 46% 58%,#5c3caa4a,transparent 54%),linear-gradient(145deg,#040819,#0e1333 50%,#060618 85%)}
+[data-sky=comet] #note{text-shadow:0 0 13px #8baaff70,0 2px 7px #03042d}
+[data-sky=comet] h1{color:#e3f6ff;text-shadow:0 0 12px #6ec9ff80,0 0 31px #8082fe8c}
+[data-sky=comet] :is(#seal,#seal svg,#wishes span:first-child,#skip,.divider,#privacy){color:#d9e6ff;text-shadow:0 0 15px #aca3ff80}
+[data-sky=comet] #seal svg{filter:drop-shadow(0 0 8px #9eb9ff)}
+[data-sky=comet] .pearl{color:#121537;background:linear-gradient(111deg,#e7fcff,#acddff 57%,#d4bdfd);box-shadow:0 5px 28px #545af051,inset 0 1px #fff9}
+[data-sky=comet] #album{background:#040720c4}
+[data-sky=comet] :is(#picture,#guide){border-color:#d1e6ff}
+[data-sky=comet] #guide{background:#111538}
+[data-sky=comet] #guide :is(h2,dt,dd,p){color:#d7eaff}
+@media (orientation:portrait) and (max-width:445px){
+ #seal{font-size:clamp(14px,4vw,17px);letter-spacing:.09em;gap:5px}
+ #seal svg{width:23px}
+}
