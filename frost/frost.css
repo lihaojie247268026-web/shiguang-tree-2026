@@ -1,0 +1,18 @@
+body{--ink:#f1fcf8;--light:#c5f9ee;--glass:#031e2eac;--line:#afddd33b;background:#041c25}
+body main{background:radial-gradient(ellipse at 35% 45%,#03514e70,transparent 53%),radial-gradient(ellipse at 83% 11%,#07586375,transparent 43%),linear-gradient(155deg,#020b1d,#061e2a 57%,#030e1b)}
+main:before{content:"";position:absolute;inset:-12%;background:linear-gradient(112deg,transparent 22%,#2dceb411 33%,transparent 44%,#46e5c50d 57%,transparent 71%);transform:skewY(-10deg)}
+#seal,#seal svg,#skip,#wishes span:first-child,.divider,#privacy,dialog p,small{color:#ffeac2}
+#seal,#note{ text-shadow:0 0 14px #63bbbf72,0 2px 7px #001820}
+#seal svg{filter:drop-shadow(0 0 6px #ffc974)}
+h1{color:#ffefcb;text-shadow:0 0 12px #fff3cb55,0 0 28px #ffc76848}
+.pearl{color:#062830;background:linear-gradient(113deg,#fff4cf,#f4d998 68%,#ecc278);box-shadow:0 5px 24px #efba592b,inset 0 1px #fff7}
+#album,dialog{background:#041b27ef}
+#picture,#photos img,dialog{border-color:#e5cf9e;box-shadow:0 0 34px #5cdbcd34}
+#music[aria-pressed=true]{background:#fde5b1;color:#194246}
+#connection,#toast,#gesture{color:#f2faf5;background-color:#062130de}
+#connection:empty,#toast:empty{background:none}
+@media(hover:hover){button:hover{background:#175966bb}.pearl:hover{background:#fff2ca}}
+@media (orientation:portrait) and (max-width:445px){
+ #seal{font-size:clamp(14px,4vw,17px);letter-spacing:.09em;gap:5px}
+ #seal svg{width:23px}
+}
