@@ -3,17 +3,17 @@ import * as T from '../vendor/three/build/three.module.js';
 export function present(scene){
   const gift=new T.Group(), lid=new T.Group();
   gift.add(lid);scene.add(gift);
-  const fill=new T.HemisphereLight(0xf6ffff,0x186a7a,1.96);
+  const fill=new T.HemisphereLight(0xfff2ff,0x8f355e,1.96);
   scene.add(fill);
   const key=new T.DirectionalLight(0xffeedd,2.38);
   key.position.set(3,6,5);scene.add(key);
-  const rim=new T.DirectionalLight(0xacfff4,3.1);
+  const rim=new T.DirectionalLight(0xff9cdf,3.1);
   rim.position.set(-3,3,-4);scene.add(rim);
   const light=new T.PointLight(0xffdfad,0,2.2);
   gift.add(light);light.position.y=.46;
   const paint=(color,metalness=.14,roughness=.37)=>new T.MeshStandardMaterial({color,metalness,roughness,side:T.DoubleSide});
-  const blush=paint(0x027c77),berry=paint(0x075954),silk=paint(0xffda8c,.35,.24);
-  const edge=paint(0xffe4bc,.46,.2),jade=paint(0x07a79b,.31,.32);
+  const blush=paint(0xef6097),berry=paint(0xa13065),silk=paint(0xffd6aa,.35,.24);
+  const edge=paint(0xffe4bc,.46,.2),rose=paint(0xff88b3,.31,.32);
   function mesh(parent,geometry,material,x=0,y=0,z=0){
     const m=new T.Mesh(geometry,material);parent.add(m);m.position.set(x,y,z);return m;
   }
@@ -38,7 +38,7 @@ export function present(scene){
     }
   }
   lid.position.y=.38;
-  box(lid,0,0,0,1.075,.17,1.075,jade);
+  box(lid,0,0,0,1.075,.17,1.075,rose);
   box(lid,0,-.072,0,1.084,.018,1.084,edge);
   box(lid,0,0,0,.175,.188,1.087,silk);
   box(lid,0,0,0,1.087,.188,.175,silk);
@@ -69,7 +69,7 @@ export function present(scene){
       [s*.34,.16,.096],[s*.16,.176,.073],[0,.19,0]],.121,true);
     tape([[0,.18,.02],[s*.19,.16,.22],[s*.3,.132,.49],[s*.31,.055,.582],[s*.37,-.147,.595]],.093,false);
   }
-  mesh(lid,new T.SphereGeometry(.123,24,14),jade,0,.21,.043).scale.set(1,.83,1.1);
+  mesh(lid,new T.SphereGeometry(.123,24,14),rose,0,.21,.043).scale.set(1,.83,1.1);
   const medal=new T.Shape();
   for(let i=0;i<10;i++){
     const a=Math.PI*i/5,r=i%2?.061:.142;
@@ -78,6 +78,6 @@ export function present(scene){
   }
   medal.closePath();
   mesh(gift,new T.ExtrudeGeometry(medal,{depth:.016,bevelSize:.008,bevelThickness:.009,bevelSegments:3}),edge,0,.02,.53);
-  mesh(gift,new T.ExtrudeGeometry(medal,{depth:.012,bevelEnabled:false}),jade,0,.02,.559).scale.setScalar(.77);
+  mesh(gift,new T.ExtrudeGeometry(medal,{depth:.012,bevelEnabled:false}),rose,0,.02,.559).scale.setScalar(.77);
   return {gift,lid,light};
 }

@@ -1,4 +1,4 @@
-import {rotate,replay,finish,toggleSnow,snow,guide} from './scene.js';
+import {rotate,replay,finish,toggleGalaxy,galaxy,guide} from './scene.js';
 import {enableGestures} from './camera.js';
 
 const $=id=>document.getElementById(id),body=document.body;
@@ -8,7 +8,7 @@ const icons={
   again:'<path d="M3 11a9 9 0 1 1 2.3 7.2M3 4v7h7"/>',
   grid:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',
   trash:'<path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/>',
-  snow:'<path d="M12 1v22M8.5 4l3.5 3.4L15.5 4M8.5 20l3.5-3.4 3.5 3.4M2.47 6.5l19.06 11M3.3 11l4.8-1.2-1.3-4.7M20.7 13l-4.8 1.2 1.3 4.7M2.47 17.5l19.06-11M6.8 18.9l1.3-4.7L3.3 13M17.2 5.1l-1.3 4.7 4.8 1.2"/>'
+  starlight:'<path d="M15 1Q15.6 8.3 22 9Q15.6 9.7 15 17Q14.4 9.7 8 9Q14.4 8.3 15 1Z" fill="currentColor"/><path d="M5 12V20M1.5 16H8.5M12 19V23M10 21H14M4 3V7M2 5H6"/>'
 };
 for(const el of document.querySelectorAll('[data-icon]')){
   const id=el.dataset.icon;
@@ -26,15 +26,19 @@ function letter(){
   $('who').textContent=name?name+'专属':'给好朋友';
   $('wishes').replaceChildren();
   const lines=[
-    (name?name+'，':'')+'圣诞快乐！🎄',
-    '很高兴有你这个好朋友。',
-    '新的一年，多见面，多拍照，',
-    '一起吃好吃的，笑到肚子疼。',
-    '愿你一路有惊喜，事事都顺意！'
+    (name?name+'～ ':'')+'圣诞喜乐',
+    '愿往后冬雪映温柔，晚风载清欢。',
+    '所行皆逢良辰，所念皆有回响，',
+    '于烟火里寻浪漫，于岁月中得安然，',
+    '岁岁平安，万事舒朗。'
   ];
   for(const [i,line] of lines.entries()){
     const el=document.createElement('span');
     el.textContent=line;el.style.setProperty('--wait',(.33+i*.39)+'s');
+    if(i===0){
+      const tree=document.createElement('i');
+      tree.textContent='🎄';el.append(tree);
+    }
     $('wishes').append(el);
   }
 }
@@ -62,7 +66,7 @@ $('world').onpointermove=e=>{
   if(!body.classList.contains('opening'))rotate(x,y);
 };
 $('world').onpointerup=e=>{
-  if(drag?.id===e.pointerId&&drag.d<9&&!body.classList.contains('opening'))toggleSnow();
+  if(drag?.id===e.pointerId&&drag.d<9&&!body.classList.contains('opening'))toggleGalaxy();
   drag=null;
 };
 $('world').onpointercancel=()=>{drag=null};
@@ -147,7 +151,7 @@ function show(mode,i=current,dir=1){
 }
 function action(code){
   if(body.classList.contains('opening'))return;
-  if(code==='scene'){show('scene');snow(false);return}
+  if(code==='scene'){show('scene');galaxy(false);return}
   if(!pictures.length){notice('先点「添加照片」选择喜欢的照片');return}
   if(code==='all')return show('all');
   const d=code==='prev'?-1:code==='pick'&&album.hidden?0:1;
@@ -206,7 +210,7 @@ addEventListener('keydown',e=>{
   else if(e.key==='ArrowRight'&&!album.hidden)action('next');
 });
 enableGestures({act:action,moveHand:guide,chooseByHand:n=>{
-  if(!body.classList.contains('opening')&&n<2)snow(n===1);
+  if(!body.classList.contains('opening')&&n<2)galaxy(n===1);
 }});
 
 // A short original music-box phrase. No microphone or external audio is used.

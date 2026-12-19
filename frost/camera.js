@@ -181,7 +181,7 @@ export function enableGestures({act,moveHand,chooseByHand}){
       const model=await engine;
       if(id!==session)return;
       clearTimeout(timeout);
-      status('寻找手掌','一指看树，两指看雪花，捏合看照片');
+      status('寻找手掌','一指看树，两指看星空，捏合看照片');
       let dark=false,candidate='',stable=0,active='',lastSeen=performance.now(),miss=0,blank=0,cropped=false;
       let trail=[],cooldown=0;
       function detect(){
@@ -222,7 +222,7 @@ export function enableGestures({act,moveHand,chooseByHand}){
             trail=[];
             if(active==='张开手掌')moveHand(0);
             active=candidate='';stable=0;
-            status('寻找手掌',dark?'取景过暗，试试切换镜头或换到亮处':gap>7500?advice:gap>2400?'移到亮处，手掌靠近一些，露出手腕':'一指看树，两指看雪花，捏合看照片');
+            status('寻找手掌',dark?'取景过暗，试试切换镜头或换到亮处':gap>7500?advice:gap>2400?'移到亮处，手掌靠近一些，露出手腕':'一指看树，两指看星空，捏合看照片');
           }
         }else{
           lastSeen=t;miss=0;dark=false;
